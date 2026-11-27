@@ -1,0 +1,42 @@
+
+model:
+  name: "standard_mtp"
+  pretrained_path: "pretrained/gpt2-small"
+  num_heads: 2
+  full_finetuning: true
+
+data:
+  config_path: "configs/data.yaml"
+
+loss:
+  type: "weighted_cross_entropy"
+  head_weights:
+    - 1.0
+    - 0.5
+  ignore_index: -100
+
+training:
+  seed: 42
+  sequence_length: 128
+  batch_size: 2
+  gradient_accumulation_steps: 8
+
+  learning_rate: 0.00005
+  weight_decay: 0.01
+  epochs: 1
+
+  optimizer: "AdamW"
+  precision: "bf16"
+  gradient_checkpointing: false
+  max_grad_norm: 1.0
+
+  num_workers: 0
+
+pilot:
+  max_steps: 20
+  max_eval_batches: 50
+
+output:
+  checkpoint_dir: "checkpoints/standard_mtp"
+  logs_dir: "results/logs/standard_mtp"
+  metrics_dir: "results/metrics/standard_mtp"

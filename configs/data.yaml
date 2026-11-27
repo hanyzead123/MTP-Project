@@ -1,0 +1,28 @@
+
+dataset:
+  name: "WikiText-2"
+  configuration: "wikitext-2-raw-v1"
+  raw_path: "data/raw/wikitext2"
+  processed_path: "data/processed/wikitext2"
+  metadata_path: "configs/dataset_metadata.json"
+
+  splits:
+    train: 36718
+    validation: 3760
+    test: 4358
+
+tokenizer:
+  path: "pretrained/gpt2-small"
+  local_files_only: true
+
+preprocessing:
+  sequence_length: 128
+  max_prediction_offset: 2
+  stride: 128
+  drop_remainder: true
+
+training:
+  seed: 42
+  batch_size: 2
+  gradient_accumulation_steps: 8
+  num_workers: 0

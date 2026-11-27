@@ -1,0 +1,12 @@
+{
+    "model": "standard_mtp",
+    "checkpoint": "checkpoints/standard_mtp/full/epoch_1.pt",
+    "global_step": 1174,
+    "split": "validation",
+    "metrics": {
+        "loss": 3.4266809785814396,
+        "perplexity": 30.774332390115056,
+        "accuracy": 0.38841125708397733,
+        "total_tokens": 248448
+    }
+}

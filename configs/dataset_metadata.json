@@ -1,0 +1,19 @@
+{
+    "dataset_name": "WikiText-2",
+    "dataset_id": "Salesforce/wikitext",
+    "configuration": "wikitext-2-raw-v1",
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "source": "https://huggingface.co/datasets/Salesforce/wikitext",
+    "download_date": "2026-11-26T23:29:21.180185+00:00",
+    "datasets_library_version": "5.2.0",
+    "language": "English",
+    "split_policy": "official",
+    "splits": {
+        "test": 4358,
+        "train": 36718,
+        "validation": 3760
+    },
+    "local_path": "data/raw/wikitext2",
+    "tokenizer": "openai-community/gpt2",
+    "preprocessing": "none"
+}

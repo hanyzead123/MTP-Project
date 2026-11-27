@@ -1,0 +1,12 @@
+{
+    "model": "base_ntp",
+    "checkpoint": "checkpoints/base_ntp/full/epoch_1.pt",
+    "global_step": 1174,
+    "split": "validation",
+    "metrics": {
+        "loss": 3.3859650074115186,
+        "perplexity": 29.54649154647537,
+        "accuracy": 0.3913374227202473,
+        "total_tokens": 248448
+    }
+}

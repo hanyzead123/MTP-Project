@@ -1,0 +1,66 @@
+{
+    "dataset": {
+        "dataset_name": "WikiText-2",
+        "dataset_id": "Salesforce/wikitext",
+        "configuration": "wikitext-2-raw-v1",
+        "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+        "source": "https://huggingface.co/datasets/Salesforce/wikitext",
+        "download_date": "2026-11-26T23:29:21.180185+00:00",
+        "datasets_library_version": "5.2.0",
+        "language": "English",
+        "split_policy": "official",
+        "splits": {
+            "test": 4358,
+            "train": 36718,
+            "validation": 3760
+        },
+        "local_path": "data/raw/wikitext2",
+        "tokenizer": "openai-community/gpt2",
+        "preprocessing": "none"
+    },
+    "tokenizer": "pretrained/gpt2-small",
+    "vocab_size": 50257,
+    "tokenizer_sha256": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+    "seed": 42,
+    "preprocessing": {
+        "sequence_length": 128,
+        "max_prediction_offset": 2,
+        "stride": 128,
+        "drop_remainder": true
+    },
+    "splits": {
+        "train": {
+            "raw_rows": 36718,
+            "total_tokens": 2403644,
+            "num_sequences": 18778,
+            "sequence_shape": [
+                18778,
+                130
+            ],
+            "discarded_tail_tokens": 58,
+            "sha256": "2154e45154b197f4b31d9a50fe738e7573f20bfa85aedd4d8e40dd1ab8478406"
+        },
+        "validation": {
+            "raw_rows": 3760,
+            "total_tokens": 248461,
+            "num_sequences": 1941,
+            "sequence_shape": [
+                1941,
+                130
+            ],
+            "discarded_tail_tokens": 11,
+            "sha256": "7394d62be5fd8baa7693cca46dae770ca3a2e8b1b8773c7458bae8ee8e1c7275"
+        },
+        "test": {
+            "raw_rows": 4358,
+            "total_tokens": 284614,
+            "num_sequences": 2223,
+            "sequence_shape": [
+                2223,
+                130
+            ],
+            "discarded_tail_tokens": 68,
+            "sha256": "19122706b4a0c325d51dc895b7ab71823d5ee1da7eedaeb0ee5f9d7c117afd4c"
+        }
+    }
+}
