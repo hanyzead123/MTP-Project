@@ -8,6 +8,7 @@ import torch
 from tqdm import tqdm
 
 from src.evaluation.evaluator import evaluate
+from src.training.adaptive_loss import adaptive_mtp_loss
 from src.utils.gpu import (
     Timer,
     reset_gpu_memory,
@@ -39,6 +40,16 @@ class Trainer:
         self.device = device
         self.config = config
 
+        self.adaptive_config = config.get(
+            "adaptive_loss", {}
+        )
+
+        self.adaptive_enabled = (
+            self.adaptive_config.get(
+                "enabled", False
+            )
+        )
+
         self.output_dir = Path(output_dir)
         self.output_dir.mkdir(
             parents=True,
@@ -69,6 +80,10 @@ class Trainer:
         timer.start()
 
         total_loss = 0.0
+
+        adaptive_totals = {}
+
+        adaptive_count = 0
         total_sequences = 0
         total_input_tokens = 0
 
@@ -100,12 +115,50 @@ class Trainer:
                 enabled=self.use_bf16,
             ):
 
-                outputs = self.model(
-                    input_ids=input_ids,
-                    attention_mask=attention_mask,
-                )
+                if self.adaptive_enabled:
 
-                loss = self.loss_fn(outputs, targets)
+                    outputs, hidden_states = self.model(
+                        input_ids=input_ids,
+                        attention_mask=attention_mask,
+                        return_hidden_states=True,
+                    )
+
+                    loss, adaptive_details = adaptive_mtp_loss(
+                        outputs,
+                        targets,
+                        hidden_states,
+                        target_ratio=self.adaptive_config.get(
+                            "target_ratio", 0.05
+                        ),
+                        max_weight=self.adaptive_config.get(
+                            "max_weight", 0.5
+                        ),
+                        epsilon=self.adaptive_config.get(
+                            "epsilon", 1e-8
+                        ),
+                    )
+
+                else:
+
+                    outputs = self.model(
+                        input_ids=input_ids,
+                        attention_mask=attention_mask,
+                    )
+
+                    loss = self.loss_fn(
+                        outputs, targets
+                    )
+
+            if self.adaptive_enabled:
+
+                for key, value in adaptive_details.items():
+
+                    adaptive_totals[key] = (
+                        adaptive_totals.get(key, 0.0)
+                        + value.item() * batch_size
+                    )
+
+                adaptive_count += batch_size
 
             if not torch.isfinite(loss).item():
                 raise RuntimeError("Non-finite loss detected")
@@ -164,6 +217,15 @@ class Trainer:
 
         elapsed = timer.stop()
 
+        adaptive_metrics = {}
+
+        if self.adaptive_enabled and adaptive_count:
+
+            adaptive_metrics = {
+                f"mean_{key}": value / adaptive_count
+                for key, value in adaptive_totals.items()
+            }
+
         return {
             "epoch": epoch,
             "train_objective_loss": (
@@ -179,6 +241,7 @@ class Trainer:
                 total_input_tokens / elapsed
             ),
             **get_gpu_memory(),
+            **adaptive_metrics,
         }
 
     def save_checkpoint(self, name):

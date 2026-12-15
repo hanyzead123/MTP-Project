@@ -1,0 +1,5 @@
+model,heads,total_parameters,auxiliary_parameters,shared_projection,adaptive_weighting,parameter_reduction_vs_standard_pct
+Base NTP,1,124439808,0,False,False,23.673971208923728
+Standard MTP,2,163037184,38597376,False,False,0.0
+SP-MTP,2,125029632,589824,True,False,23.31219852276153
+GN-SP-MTP,2,125029632,589824,True,True,23.31219852276153

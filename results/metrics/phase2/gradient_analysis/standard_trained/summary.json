@@ -1,0 +1,19 @@
+{
+    "measured_batches": 32,
+    "auxiliary_weight": 0.5,
+    "mean_cosine_similarity": -0.09595711206977142,
+    "minimum_cosine_similarity": -0.2304826298460816,
+    "maximum_cosine_similarity": -0.010958863098589035,
+    "conflict_rate_percent": 100.0,
+    "mean_ntp_gradient_norm": 4.257903845111688,
+    "mean_aux_gradient_norm": 2.484258001818527,
+    "mean_gradient_norm_ratio": 0.5834871294480539,
+    "weighted_gradient_norm_ratio": 0.29174356472402696,
+    "mean_ntp_loss": 3.498234659433365,
+    "mean_aux_loss": 7.336843714118004,
+    "model": "standard_mtp",
+    "checkpoint": "checkpoints/phase2/extended_pilot/standard_mtp/pilot/epoch_1.pt",
+    "seed": 42,
+    "diagnostic_mode": "eval",
+    "gradient_scope": "shared_pretrained_parameters"
+}

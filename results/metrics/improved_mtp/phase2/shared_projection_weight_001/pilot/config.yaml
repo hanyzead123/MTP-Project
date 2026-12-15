@@ -1,0 +1,33 @@
+model:
+  name: improved_mtp
+  pretrained_path: pretrained/gpt2-small
+  num_heads: 2
+  full_finetuning: true
+data:
+  config_path: configs/data.yaml
+loss:
+  type: weighted_cross_entropy
+  head_weights:
+  - 1.0
+  - 0.01
+  ignore_index: -100
+training:
+  seed: 42
+  sequence_length: 128
+  batch_size: 2
+  gradient_accumulation_steps: 8
+  learning_rate: 5.0e-05
+  weight_decay: 0.01
+  epochs: 1
+  optimizer: AdamW
+  precision: bf16
+  gradient_checkpointing: false
+  max_grad_norm: 1.0
+  num_workers: 0
+pilot:
+  max_steps: 20
+  max_eval_batches: 50
+output:
+  checkpoint_dir: checkpoints/improved_mtp/phase2/shared_projection_weight_001
+  logs_dir: results/logs/improved_mtp/phase2/shared_projection_weight_001
+  metrics_dir: results/metrics/improved_mtp/phase2/shared_projection_weight_001

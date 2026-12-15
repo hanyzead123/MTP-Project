@@ -1,0 +1,19 @@
+{
+    "measured_batches": 32,
+    "auxiliary_weight": 0.5,
+    "mean_cosine_similarity": 0.0017836005946958624,
+    "minimum_cosine_similarity": -0.09809926829998457,
+    "maximum_cosine_similarity": 0.03726702406254628,
+    "conflict_rate_percent": 40.625,
+    "mean_ntp_gradient_norm": 18.039388347512457,
+    "mean_aux_gradient_norm": 43.423466092584434,
+    "mean_gradient_norm_ratio": 2.4168919151510853,
+    "weighted_gradient_norm_ratio": 1.2084459575755426,
+    "mean_ntp_loss": 4.163342446088791,
+    "mean_aux_loss": 21.376880645751953,
+    "model": "standard_mtp",
+    "checkpoint": null,
+    "seed": 42,
+    "diagnostic_mode": "eval",
+    "gradient_scope": "shared_pretrained_parameters"
+}

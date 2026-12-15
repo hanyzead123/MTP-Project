@@ -1,6 +1,6 @@
-
 from src.models.base_ntp import BaseNTPModel
 from src.models.standard_mtp import StandardMTPModel
+from src.models.improved_mtp import ImprovedMTPModel
 from src.utils.paths import PROJECT_ROOT
 
 
@@ -29,6 +29,13 @@ def build_model(config):
     elif model_name == "standard_mtp":
 
         return StandardMTPModel(
+            model_path,
+            num_heads=num_heads,
+        )
+
+    elif model_name == "improved_mtp":
+
+        return ImprovedMTPModel(
             model_path,
             num_heads=num_heads,
         )

@@ -1,0 +1,19 @@
+{
+    "model": "improved_mtp",
+    "checkpoint": "checkpoints/phase2/adaptive_full/gn_sp_mtp_001/seed_123/full/epoch_1.pt",
+    "global_step": 1174,
+    "split": "test",
+    "metrics": {
+        "loss": 3.3757650856493404,
+        "perplexity": 29.24665141685564,
+        "accuracy": 0.3949160762483131,
+        "top5_accuracy": 0.6080711594691858,
+        "correct_tokens": 112371,
+        "correct_top5_tokens": 173023,
+        "total_tokens": 284544,
+        "evaluation_time_seconds": 17.435551500006113,
+        "evaluation_tokens_per_second": 16319.759085332073,
+        "peak_allocated_mib": 660.0478515625,
+        "peak_reserved_mib": 854.0
+    }
+}

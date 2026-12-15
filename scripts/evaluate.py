@@ -16,6 +16,11 @@ from src.data.dataset import (
 from src.evaluation.evaluator import evaluate
 from src.utils.paths import PROJECT_ROOT
 from src.utils.seed import set_seed
+from src.utils.gpu import (
+    Timer,
+    reset_gpu_memory,
+    get_gpu_memory,
+)
 
 
 def main():
@@ -117,12 +122,29 @@ def main():
     print("Split:", args.split)
     print("Checkpoint step:", global_step)
 
+    reset_gpu_memory()
+
+    timer = Timer()
+    timer.start()
+
     metrics = evaluate(
         model,
         dataloader,
         device,
         use_bf16=use_bf16,
     )
+
+    elapsed = timer.stop()
+
+    metrics.update({
+        "evaluation_time_seconds": elapsed,
+
+        "evaluation_tokens_per_second": (
+            metrics["total_tokens"] / elapsed
+        ),
+
+        **get_gpu_memory(),
+    })
 
     results = {
         "model": config["model"]["name"],

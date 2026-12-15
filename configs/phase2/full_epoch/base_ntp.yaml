@@ -1,0 +1,27 @@
+model:
+  name: base_ntp
+  pretrained_path: pretrained/gpt2-small
+  num_heads: 1
+  full_finetuning: true
+data:
+  config_path: configs/data.yaml
+training:
+  seed: 42
+  sequence_length: 128
+  batch_size: 2
+  gradient_accumulation_steps: 8
+  learning_rate: 5.0e-05
+  weight_decay: 0.01
+  epochs: 1
+  optimizer: AdamW
+  precision: bf16
+  gradient_checkpointing: false
+  max_grad_norm: 1.0
+  num_workers: 0
+pilot:
+  max_steps: 20
+  max_eval_batches: 50
+output:
+  checkpoint_dir: checkpoints/phase2/full_epoch/base_ntp/seed_42
+  logs_dir: results/logs/phase2/full_epoch/base_ntp/seed_42
+  metrics_dir: results/metrics/phase2/full_epoch/base_ntp/seed_42

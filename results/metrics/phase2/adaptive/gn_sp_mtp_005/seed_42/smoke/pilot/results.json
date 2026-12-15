@@ -1,0 +1,45 @@
+{
+    "model": "improved_mtp",
+    "mode": "pilot",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch_version": "2.14.1+cu126",
+    "cuda_version": "12.6",
+    "seed": 42,
+    "parameters": 125029632,
+    "trainable_parameters": 125029632,
+    "baseline_validation": {
+        "loss": 3.9817642688751222,
+        "perplexity": 53.61153600402653,
+        "accuracy": 0.330078125,
+        "total_tokens": 2560
+    },
+    "history": [
+        {
+            "train": {
+                "epoch": 1,
+                "train_objective_loss": 4.621843135356903,
+                "optimizer_steps": 5,
+                "global_step": 5,
+                "training_time_seconds": 2.6590039000002434,
+                "input_tokens": 10240,
+                "training_tokens_per_second": 3851.0661830917443,
+                "peak_allocated_mib": 2679.525390625,
+                "peak_reserved_mib": 3224.0,
+                "mean_primary_loss": 4.276142585277557,
+                "mean_auxiliary_loss": 8.59278063774109,
+                "mean_auxiliary_weight": 0.040246324613690376,
+                "mean_primary_gradient_norm": 0.15312660858035088,
+                "mean_auxiliary_gradient_norm": 0.19040098786354065,
+                "mean_gradient_cosine": -0.003004732958652312,
+                "mean_weighted_gradient_ratio": 0.049999996274709704
+            },
+            "validation": {
+                "loss": 3.7300452470779417,
+                "perplexity": 41.680994064550354,
+                "accuracy": 0.359375,
+                "total_tokens": 2560
+            }
+        }
+    ],
+    "evaluation_batch_limit": 10
+}
