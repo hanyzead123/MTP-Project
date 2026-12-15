@@ -1,0 +1,38 @@
+{
+    "model": "improved_mtp",
+    "mode": "pilot",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch_version": "2.14.1+cu126",
+    "cuda_version": "12.6",
+    "seed": 42,
+    "parameters": 125029632,
+    "trainable_parameters": 125029632,
+    "baseline_validation": {
+        "loss": 4.124362706523897,
+        "perplexity": 61.8283938600714,
+        "accuracy": 0.30297688047398247,
+        "total_tokens": 248448
+    },
+    "history": [
+        {
+            "train": {
+                "epoch": 1,
+                "train_objective_loss": 3.763125080168247,
+                "optimizer_steps": 200,
+                "global_step": 200,
+                "training_time_seconds": 83.46685230000003,
+                "input_tokens": 409600,
+                "training_tokens_per_second": 4907.337328689462,
+                "peak_allocated_mib": 2644.1533203125,
+                "peak_reserved_mib": 3156.0
+            },
+            "validation": {
+                "loss": 3.473961487435484,
+                "perplexity": 32.26430424658005,
+                "accuracy": 0.38127495492014424,
+                "total_tokens": 248448
+            }
+        }
+    ],
+    "evaluation_batch_limit": 971
+}

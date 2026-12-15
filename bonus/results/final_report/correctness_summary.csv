@@ -1,0 +1,5 @@
+model,measured_pairs,exact_matches,token_agreement_percent
+Base NTP,75,75,100.0
+Standard MTP,75,75,100.0
+SP-MTP,75,75,100.0
+GN-SP-MTP,75,75,100.0

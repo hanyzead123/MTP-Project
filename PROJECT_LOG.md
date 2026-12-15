@@ -18,12 +18,12 @@ Use identical dataset splits, tokenizer, backbone starting checkpoint and declar
 
 ## 2. Progress
 
-- [x] Select a backbone and download it locally.
-- [x] Verify local model loading and CUDA inference.
-- [x] Select and download WikiText-2 Raw v1.
-- [x] Verify official train, validation and test splits.
-- [x] Implement tokenization and sequence preparation.
-- [x] Implement Dataset and DataLoader; pass pipeline smoke tests.
+- [] Select a backbone and download it locally.
+- [] Verify local model loading and CUDA inference.
+- [] Select and download WikiText-2 Raw v1.
+- [] Verify official train, validation and test splits.
+- [] Implement tokenization and sequence preparation.
+- [] Implement Dataset and DataLoader; pass pipeline smoke tests.
 - [ ] Inspect and commit exact dataset revision and reproducibility metadata.
 - [ ] Record actual installed dependency versions and model revision/hash.
 - [ ] Implement Base NTP and its loss.
@@ -914,3 +914,150 @@ or experimentally validated.
 Complete the literature review, formalize the research
 proposal, prepare the draft research paper, and organize
 the public GitHub repository.
+
+
+## Milestone: Additional Training Budget Experiment
+
+### Objective
+
+Investigate whether increasing the number of training epochs
+improves the validation performance of the Base NTP model.
+
+### Experimental Setup
+
+All original experimental settings were preserved except
+for the number of training epochs.
+
+- Backbone: GPT-2 Small
+- Dataset: WikiText-2
+- Context length: 128 tokens
+- Learning rate: 5e-5
+- Batch size: 2
+- Gradient accumulation steps: 8
+- Random seed: 42
+- Optimizer: AdamW
+- Precision: BF16
+- Original training budget: 1 epoch
+- Extended training budget: 3 epochs
+
+The experiment started from the original pretrained GPT-2
+checkpoint rather than the previously fine-tuned checkpoint.
+
+### Experimental Results
+
+| Metric | Epoch 1 | Epoch 2 | Epoch 3 |
+|--------|---------|---------|---------|
+| Training loss | 3.505530 | 3.241735 | 3.096496 |
+| Validation loss | 3.385965 | 3.384288 | 3.395785 |
+| Validation perplexity | 29.546492 | 29.496981 | 29.838077 |
+| Validation accuracy | 39.1337% | 39.2863% | 39.2388% |
+| Cumulative optimizer steps | 1174 | 2348 | 3522 |
+| Training time (seconds) | 619.69 | 1126.00 | 644.52 |
+| Peak GPU memory (MiB) | 2560.12 | 2560.12 | 2560.12 |
+
+### Key Observations
+
+1. The first epoch reproduced the original Base NTP
+   training and validation metrics exactly.
+
+2. Increasing the training budget from one to two epochs
+   improved validation accuracy by approximately 0.153
+   percentage points.
+
+3. The third epoch reduced training loss but increased
+   validation loss and perplexity.
+
+4. The divergence between training and validation loss
+   suggests the onset of overfitting under the current
+   experimental configuration.
+
+5. The extended experiment required approximately
+   39.84 minutes of training time, excluding validation
+   and checkpoint saving.
+
+6. The additional computational cost did not produce
+   a substantial validation performance improvement.
+
+7. The second epoch took considerably longer than the
+   other epochs. The cause was not investigated.
+
+### Decision
+
+The original one-epoch training configuration will remain
+the official experimental baseline for Phase One.
+
+The three-epoch experiment will not replace the original
+results because its limited validation improvement does
+not justify the additional computational cost.
+
+The Standard MTP three-epoch experiment was not executed.
+
+The temporary configurations, checkpoints, and raw outputs
+are designated for removal. The numerical results and
+observations are preserved in this document.
+
+### Final Baseline Configuration
+
+| Parameter | Value |
+|-----------|-------|
+| Backbone | GPT-2 Small |
+| Dataset | WikiText-2 |
+| Training epochs | 1 |
+| Sequence length | 128 |
+| Learning rate | 5e-5 |
+| Batch size | 2 |
+| Gradient accumulation steps | 8 |
+| Effective batch size | 16 |
+| Optimizer | AdamW |
+| Random seed | 42 |
+| Precision | BF16 |
+| Optimizer steps | 1174 |
+| Training input tokens | 2403584 |
+| Standard MTP heads | 2 |
+| Standard MTP loss weights | [1.0, 0.5] |
+
+### Official Phase One Results
+
+| Metric | Base NTP | Standard MTP |
+|--------|----------|--------------|
+| Parameters | 124439808 | 163037184 |
+| Validation loss | 3.385965 | 3.426681 |
+| Validation perplexity | 29.546492 | 30.774332 |
+| Validation accuracy | 39.1337% | 38.8411% |
+| Training time (seconds) | 628.68 | 721.43 |
+| Peak GPU memory (MiB) | 2560.12 | 3301.78 |
+
+### Limitations
+
+- The extended training experiment was conducted only
+  on Base NTP.
+- Only one random seed was evaluated.
+- Alternative learning rates, learning rate schedulers,
+  context lengths, and datasets were not evaluated.
+- These results do not establish that one epoch is
+  universally optimal.
+- Absolute performance has not been benchmarked against
+  published results using an identical evaluation setup.
+
+### Conclusion
+
+Increasing the training duration alone did not substantially
+improve validation performance under the tested conditions.
+
+The project will therefore retain the original controlled
+experimental setup and focus on a research-driven technical
+improvement to Multi-Token Prediction.
+
+The objective is to investigate the effectiveness of the
+proposed MTP improvement rather than pursue an arbitrary
+accuracy threshold.
+
+### Next Milestone
+
+- Conduct a literature review using at least three
+  relevant research sources.
+- Select and justify one technical MTP improvement.
+- Define the expected benefits and evaluation metrics.
+- Design the Phase Two experimental plan.
+- Complete the Phase One draft research paper.
+- Finalize the GitHub repository.

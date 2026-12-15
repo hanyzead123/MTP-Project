@@ -124,7 +124,7 @@ def build_loss(config):
 
         return loss_fn
 
-    elif model_name == "standard_mtp":
+    elif model_name in ("standard_mtp", "improved_mtp"):
 
         head_weights = config["loss"]["head_weights"]
 

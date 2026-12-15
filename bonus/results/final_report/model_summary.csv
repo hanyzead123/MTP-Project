@@ -1,0 +1,5 @@
+model,configurations,measured_pairs,faster_configurations,faster_configurations_percent,exact_matches,token_agreement_percent,maximum_median_speedup,best_prompt_tokens,best_generated_tokens,best_workload_latency_reduction_percent
+Base NTP,15,75,12,80.0,75,100.0,4.115841961035287,768,128,75.41067517524768
+Standard MTP,15,75,10,66.66666666666666,75,100.0,4.180376112068269,768,128,75.87330119968234
+SP-MTP,15,75,13,86.66666666666667,75,100.0,3.865501498345253,768,128,74.2249974048591
+GN-SP-MTP,15,75,10,66.66666666666666,75,100.0,3.71469677851723,768,128,73.25548504689199

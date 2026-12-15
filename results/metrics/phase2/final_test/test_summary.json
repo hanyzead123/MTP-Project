@@ -1,0 +1,294 @@
+{
+    "Base NTP": {
+        "runs": [
+            {
+                "model": "Base NTP",
+                "seed": 42,
+                "accuracy": 39.45892375168691,
+                "top5_accuracy": 60.79586988304093,
+                "loss": 3.3730572876606337,
+                "perplexity": 29.167564516970103,
+                "correct_tokens": 112278,
+                "total_tokens": 284544,
+                "evaluation_time": 12.701826600001368,
+                "throughput": 22401.817389002095,
+                "memory": 608.71875
+            },
+            {
+                "model": "Base NTP",
+                "seed": 123,
+                "accuracy": 39.485281713900136,
+                "top5_accuracy": 60.800790035987404,
+                "loss": 3.3758161033642384,
+                "perplexity": 29.248143552241693,
+                "correct_tokens": 112353,
+                "total_tokens": 284544,
+                "evaluation_time": 14.45867459999863,
+                "throughput": 19679.812145438762,
+                "memory": 608.71875
+            },
+            {
+                "model": "Base NTP",
+                "seed": 2026,
+                "accuracy": 39.49231050382366,
+                "top5_accuracy": 60.74174820062977,
+                "loss": 3.3745534531554284,
+                "perplexity": 29.211236682814683,
+                "correct_tokens": 112373,
+                "total_tokens": 284544,
+                "evaluation_time": 13.972132100003364,
+                "throughput": 20365.109488188384,
+                "memory": 608.71875
+            }
+        ],
+        "summary": {
+            "accuracy": {
+                "mean": 39.47883865647024,
+                "std": 0.017601237068568032
+            },
+            "top5_accuracy": {
+                "mean": 60.77946937321937,
+                "std": 0.0327599927106948
+            },
+            "loss": {
+                "mean": 3.3744756147267667,
+                "std": 0.0013810539950872124
+            },
+            "perplexity": {
+                "mean": 29.208981584008825,
+                "std": 0.04033682355234704
+            },
+            "evaluation_time": {
+                "mean": 13.710877766667787,
+                "std": 0.9070937624019678
+            },
+            "throughput": {
+                "mean": 20815.57967420975,
+                "std": 1415.8109612046242
+            },
+            "memory": {
+                "mean": 608.71875,
+                "std": 0.0
+            }
+        }
+    },
+    "Standard MTP": {
+        "runs": [
+            {
+                "model": "Standard MTP",
+                "seed": 42,
+                "accuracy": 39.15563146648673,
+                "top5_accuracy": 60.42545265407108,
+                "loss": 3.411326096929841,
+                "perplexity": 30.305405529876687,
+                "correct_tokens": 111415,
+                "total_tokens": 284544,
+                "evaluation_time": 17.872484499996062,
+                "throughput": 15920.785943334442,
+                "memory": 805.7978515625
+            },
+            {
+                "model": "Standard MTP",
+                "seed": 123,
+                "accuracy": 39.163363135402605,
+                "top5_accuracy": 60.38784862798021,
+                "loss": 3.411697539240725,
+                "perplexity": 30.316664330607022,
+                "correct_tokens": 111437,
+                "total_tokens": 284544,
+                "evaluation_time": 17.397289499996987,
+                "throughput": 16355.651263954036,
+                "memory": 805.7978515625
+            },
+            {
+                "model": "Standard MTP",
+                "seed": 2026,
+                "accuracy": 39.17601495726496,
+                "top5_accuracy": 60.3122891363023,
+                "loss": 3.415306885822689,
+                "perplexity": 30.426285390578037,
+                "correct_tokens": 111473,
+                "total_tokens": 284544,
+                "evaluation_time": 17.197402900004818,
+                "throughput": 16545.75412662573,
+                "memory": 805.7978515625
+            }
+        ],
+        "summary": {
+            "accuracy": {
+                "mean": 39.165003186384766,
+                "std": 0.010290238067926612
+            },
+            "top5_accuracy": {
+                "mean": 60.37519680611786,
+                "std": 0.057632862897645916
+            },
+            "loss": {
+                "mean": 3.4127768406644186,
+                "std": 0.0021989403640721365
+            },
+            "perplexity": {
+                "mean": 30.349451750353914,
+                "std": 0.06677758868841188
+            },
+            "evaluation_time": {
+                "mean": 17.489058966665954,
+                "std": 0.346770843528136
+            },
+            "throughput": {
+                "mean": 16274.063777971402,
+                "std": 320.37274530354114
+            },
+            "memory": {
+                "mean": 805.7978515625,
+                "std": 0.0
+            }
+        }
+    },
+    "SP-MTP": {
+        "runs": [
+            {
+                "model": "SP-MTP",
+                "seed": 42,
+                "accuracy": 39.45119208277103,
+                "top5_accuracy": 60.79305836707153,
+                "loss": 3.372565799182029,
+                "perplexity": 29.153232517355896,
+                "correct_tokens": 112256,
+                "total_tokens": 284544,
+                "evaluation_time": 17.799701700001606,
+                "throughput": 15985.88587582759,
+                "memory": 660.0478515625
+            },
+            {
+                "model": "SP-MTP",
+                "seed": 123,
+                "accuracy": 39.4694669365722,
+                "top5_accuracy": 60.82398504273504,
+                "loss": 3.375417185215815,
+                "perplexity": 29.23647826387332,
+                "correct_tokens": 112308,
+                "total_tokens": 284544,
+                "evaluation_time": 17.130198899998504,
+                "throughput": 16610.665273712897,
+                "memory": 660.0478515625
+            },
+            {
+                "model": "SP-MTP",
+                "seed": 2026,
+                "accuracy": 39.47087269455691,
+                "top5_accuracy": 60.7413967611336,
+                "loss": 3.374502429434484,
+                "perplexity": 29.209746254849655,
+                "correct_tokens": 112312,
+                "total_tokens": 284544,
+                "evaluation_time": 17.662671799997042,
+                "throughput": 16109.906996066566,
+                "memory": 660.0478515625
+            }
+        ],
+        "summary": {
+            "accuracy": {
+                "mean": 39.46384390463338,
+                "std": 0.010979320844450796
+            },
+            "top5_accuracy": {
+                "mean": 60.78614672364672,
+                "std": 0.0417257016189469
+            },
+            "loss": {
+                "mean": 3.3741618046107758,
+                "std": 0.0014558913185097706
+            },
+            "perplexity": {
+                "mean": 29.19981901202629,
+                "std": 0.04250148457249848
+            },
+            "evaluation_time": {
+                "mean": 17.53085746666572,
+                "std": 0.35368031279205303
+            },
+            "throughput": {
+                "mean": 16235.486048535684,
+                "std": 330.77922821689265
+            },
+            "memory": {
+                "mean": 660.0478515625,
+                "std": 0.0
+            }
+        }
+    },
+    "GN-SP-MTP": {
+        "runs": [
+            {
+                "model": "GN-SP-MTP",
+                "seed": 42,
+                "accuracy": 39.47333277103014,
+                "top5_accuracy": 60.80254723346828,
+                "loss": 3.372626182253276,
+                "perplexity": 29.154992932221166,
+                "correct_tokens": 112319,
+                "total_tokens": 284544,
+                "evaluation_time": 17.344386400000076,
+                "throughput": 16405.53856664533,
+                "memory": 660.0478515625
+            },
+            {
+                "model": "GN-SP-MTP",
+                "seed": 123,
+                "accuracy": 39.49160762483131,
+                "top5_accuracy": 60.80711594691858,
+                "loss": 3.3757650856493404,
+                "perplexity": 29.24665141685564,
+                "correct_tokens": 112371,
+                "total_tokens": 284544,
+                "evaluation_time": 17.435551500006113,
+                "throughput": 16319.759085332073,
+                "memory": 660.0478515625
+            },
+            {
+                "model": "GN-SP-MTP",
+                "seed": 2026,
+                "accuracy": 39.45857231219073,
+                "top5_accuracy": 60.758617296446246,
+                "loss": 3.374557467660977,
+                "perplexity": 29.21135395172181,
+                "correct_tokens": 112277,
+                "total_tokens": 284544,
+                "evaluation_time": 17.956988099998853,
+                "throughput": 15845.864485482294,
+                "memory": 660.0478515625
+            }
+        ],
+        "summary": {
+            "accuracy": {
+                "mean": 39.474504236017395,
+                "std": 0.016548782975719475
+            },
+            "top5_accuracy": {
+                "mean": 60.78942682561104,
+                "std": 0.026779443630604634
+            },
+            "loss": {
+                "mean": 3.3743162451878645,
+                "std": 0.0015832939852115774
+            },
+            "perplexity": {
+                "mean": 29.204332766932872,
+                "std": 0.04623085796578308
+            },
+            "evaluation_time": {
+                "mean": 17.578975333335013,
+                "std": 0.3305268637878245
+            },
+            "throughput": {
+                "mean": 16190.387379153231,
+                "std": 301.43249335653934
+            },
+            "memory": {
+                "mean": 660.0478515625,
+                "std": 0.0
+            }
+        }
+    }
+}
